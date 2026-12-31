@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>OpenAgentStack</RootNamespace>
+    <PackageId>OpenAgentStack.Client</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Jeffery Olfert</Authors>
+    <Description>HTTP client for a local Open Agent Stack server.</Description>
+  </PropertyGroup>
+</Project>
