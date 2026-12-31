@@ -25,4 +25,8 @@ SQLite stores typed rows and a packed float vector per memory. Recall is cosine 
 
 ## Why approvals sit in the registry
 
-Every tool call, including MCP, goes through `ToolRegistry.call`. That is the single place to enforce policy, wrap untrusted output, and record pending approvals.
+Every tool call, including MCP and PowerShell, goes through `ToolRegistry.call`. That is the single place to enforce policy, wrap untrusted output, and record pending approvals.
+
+## PowerShell
+
+The `powershell` tool launches `pwsh -NoProfile -NonInteractive`. Inline commands can be wrapped with `ConvertTo-Json`. Scripts run with `-File`. The result is a JSON object with `ok`, `exit_code`, `stdout`, `stderr`, parsed `json`, `cwd`, and `timed_out`.

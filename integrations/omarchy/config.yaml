@@ -1,0 +1,55 @@
+# Overlay for Omarchy desktops. Point OAS_CONFIG at this file, or merge the
+# safety keys into config/default.yaml.
+
+llm:
+  base_url: http://127.0.0.1:11434/v1
+  api_key: ollama
+  model: llama3.2
+  timeout_seconds: 120
+  temperature: 0.2
+  max_tokens: 2048
+
+embeddings:
+  backend: auto
+  model: nomic-embed-text
+  dimensions: 256
+
+runtime:
+  max_steps: 12
+  workspace: .
+  data_dir: data
+
+memory:
+  sqlite_path: data/memory.db
+  recall_limit: 6
+
+search:
+  searxng_url: http://127.0.0.1:8080
+  timeout_seconds: 15
+
+browser:
+  enabled: true
+  headless: true
+  timeout_ms: 15000
+
+safety:
+  approval_mode: prompt
+  risky_tools:
+    - shell
+    - powershell
+    - file_delete
+    - send_message
+    - browser_click
+    - mcp_call
+  shell_timeout_seconds: 20
+  powershell_timeout_seconds: 45
+  powershell_executable: pwsh
+  powershell_allow_home: true
+  allow_private_network: false
+  max_fetch_bytes: 500000
+
+mcp_servers: []
+skills_dir: skills
+agents_dir: integrations/omarchy/agents
+routines_path: integrations/omarchy/routines.yaml
+primary_agent: omarchy-automator

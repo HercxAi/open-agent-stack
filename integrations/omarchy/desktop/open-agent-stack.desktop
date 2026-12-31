@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Open Agent Stack
+GenericName=Personal agent chat
+Comment=Open the local Open Agent Stack chat
+Exec=xdg-terminal-exec -- bash -lc 'oas serve --host 127.0.0.1 --port 8787'
+Icon=utilities-terminal
+Terminal=false
+Categories=Development;Utility;
+Keywords=agent;ollama;powershell;omarchy;

@@ -8,6 +8,7 @@ tools:
   - file_list
   - file_delete
   - shell
+  - powershell
   - web_fetch
   - web_search
   - browser_open

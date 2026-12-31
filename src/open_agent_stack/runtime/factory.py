@@ -24,6 +24,7 @@ from open_agent_stack.tools.builtin import (
 )
 from open_agent_stack.tools.files import file_tools
 from open_agent_stack.tools.mcp import MCPHub, mcp_tools
+from open_agent_stack.tools.powershell import powershell_tool
 from open_agent_stack.tools.registry import ToolRegistry
 from open_agent_stack.tools.shell import shell_tool
 from open_agent_stack.tools.web import web_tools
@@ -70,6 +71,8 @@ def build_app(
     store = MemoryStore(sqlite_path, embedder)
     skills = SkillLibrary(config.resolve(config.skills_dir))
     jail = WorkspaceJail(config.resolve(config.runtime.workspace))
+    extra_roots = [Path.home()] if config.safety.powershell_allow_home else []
+    powershell_jail = WorkspaceJail(config.resolve(config.runtime.workspace), extra_roots=extra_roots)
     gate = ApprovalGate(
         mode=config.safety.approval_mode,
         risky_tools=config.safety.risky_tools,
@@ -82,6 +85,13 @@ def build_app(
     for tool in file_tools(jail):
         registry.add(tool)
     registry.add(shell_tool(jail, config.safety.shell_timeout_seconds))
+    registry.add(
+        powershell_tool(
+            powershell_jail,
+            config.safety.powershell_timeout_seconds,
+            executable=config.safety.powershell_executable,
+        )
+    )
     for tool in web_tools(config.search, config.safety):
         registry.add(tool)
     for tool in browser_tools(config.browser):
