@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -160,6 +161,8 @@ async def _doctor(args: argparse.Namespace) -> None:
         "routines": config.resolve(config.routines_path),
     }.items():
         print(f"{label}:  {'ok' if Path(path).exists() else 'missing'} ({path})")
+    pwsh = shutil.which(config.safety.powershell_executable)
+    print(f"pwsh:    {'ok (' + pwsh + ')' if pwsh else 'missing (optional; needed for the powershell tool)'}")
 
 
 def _cli_prompt(tool: str, arguments: dict) -> bool:

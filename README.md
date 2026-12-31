@@ -10,7 +10,7 @@ Maintained by [Jeffery Olfert](https://github.com/HercxAi).
 
 - **Model layer.** One client for Ollama, vLLM, and llama.cpp. Change `llm.model` in config to swap models.
 - **Agent runtime.** A tool-calling loop, a primary coordinator, and specialist subagents with their own personas and tool lists.
-- **Tools.** Workspace-jailed files, sandboxed shell, SearXNG search, HTTP fetch with SSRF guards, optional Playwright, and an MCP stdio client.
+- **Tools.** Workspace-jailed files, sandboxed shell, PowerShell (`pwsh`), SearXNG search, HTTP fetch with SSRF guards, optional Playwright, and an MCP stdio client.
 - **Memory.** Typed facts and preferences in SQLite, plus vector recall. Uses a local embedding model when one is available, and a hashing fallback otherwise.
 - **Routines.** Cron schedules and named events that fire saved prompts.
 - **Skills.** Markdown files the agent loads on demand.
@@ -47,6 +47,7 @@ flowchart TB
     subgraph tools [Tools]
         Files[File read / write]
         Shell[Sandboxed shell]
+        PowerShell[PowerShell pwsh]
         Search[SearXNG search]
         Fetch[Web fetch]
         Browser[Playwright]
@@ -156,6 +157,50 @@ docker compose exec ollama ollama pull llama3.2
 ```
 
 Compose starts Ollama on `11434`, SearXNG on `8080`, and the app on `8787`.
+
+## Agent automation with PowerShell on Omarchy
+
+Omarchy is an Arch Linux + Hyprland desktop. This stack can drive it with a
+first-class PowerShell tool: `pwsh -NoProfile -NonInteractive`, structured JSON
+via `ConvertTo-Json`, timeouts, a working directory, and the same approval gate
+as `shell`.
+
+### Quickstart
+
+```bash
+git clone https://github.com/HercxAi/open-agent-stack.git
+cd open-agent-stack
+bash integrations/omarchy/install.sh
+
+ollama pull llama3.2
+ollama pull nomic-embed-text
+
+export OAS_CONFIG="$PWD/integrations/omarchy/config.yaml"
+oas doctor
+oas chat --agent omarchy-automator --agents-dir integrations/omarchy/agents
+```
+
+Try:
+
+```
+Run the health report and summarize disk, memory, and failed services.
+Dry-run a cache cleanup.
+Back up my Hyprland config and dotfiles.
+```
+
+The Omarchy config lets PowerShell use your home directory so backups can read
+`~/.config/hypr`. File tools stay inside the workspace. Cache cleanup is a dry
+run until you approve `-Apply`.
+
+Preview the installer:
+
+```bash
+bash integrations/omarchy/install.sh --dry-run --skip-packages
+```
+
+Walker picks up `Open Agent Stack` after install. An optional Hyprland binding
+is in `integrations/omarchy/hypr/bindings.conf` (`SUPER ALT, O` opens the local
+web chat). Details: [integrations/omarchy](integrations/omarchy/README.md).
 
 ### Optional browser tool
 
@@ -280,6 +325,7 @@ config/                 Model, safety, agent, and routine YAML
 skills/                 Markdown skills loaded on demand
 src/open_agent_stack/   Runtime, tools, memory, CLI, API
 examples/job-search/    Multi-agent walkthrough
+integrations/omarchy/   PowerShell automation for Omarchy
 sdk/dotnet/             C# HTTP client and sample
 tests/                  Mock-model unit and integration tests
 docker-compose.yml      Ollama + SearXNG + app

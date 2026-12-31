@@ -1,0 +1,16 @@
+routines:
+  - id: omarchy-morning-health
+    enabled: true
+    cron: "0 8 * * *"
+    agent: omarchy-automator
+    prompt: >
+      Run integrations/omarchy/scripts/health-report.ps1 with the powershell
+      tool and summarize disk, memory, load, and failed systemd units.
+
+  - id: omarchy-weekly-backup
+    enabled: false
+    cron: "0 10 * * 1"
+    agent: omarchy-automator
+    prompt: >
+      Back up Hyprland config and common dotfiles with the Omarchy PowerShell
+      scripts. Report the backup paths. Do not delete anything.

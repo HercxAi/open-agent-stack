@@ -39,11 +39,17 @@ safety:
   approval_mode: prompt
   risky_tools:
     - shell
+    - powershell
     - file_delete
     - send_message
     - browser_click
     - mcp_call
   shell_timeout_seconds: 20
+  powershell_timeout_seconds: 30
+  powershell_executable: pwsh
+  # When true, PowerShell may use the user's home directory as cwd.
+  # File tools stay jailed to runtime.workspace.
+  powershell_allow_home: false
   allow_private_network: false
   max_fetch_bytes: 500000
 

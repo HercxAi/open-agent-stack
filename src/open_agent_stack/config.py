@@ -52,6 +52,7 @@ class SafetyConfig(BaseModel):
     risky_tools: list[str] = Field(
         default_factory=lambda: [
             "shell",
+            "powershell",
             "file_delete",
             "send_message",
             "browser_click",
@@ -59,6 +60,9 @@ class SafetyConfig(BaseModel):
         ]
     )
     shell_timeout_seconds: int = 20
+    powershell_timeout_seconds: int = 30
+    powershell_executable: str = "pwsh"
+    powershell_allow_home: bool = False
     allow_private_network: bool = False
     max_fetch_bytes: int = 500_000
 
