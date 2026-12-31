@@ -1,0 +1,61 @@
+# Open Agent Stack — default runtime configuration.
+# Swap models by changing llm.model. Any OpenAI-compatible server works:
+# Ollama (default), vLLM, or llama.cpp's server.
+
+llm:
+  base_url: http://127.0.0.1:11434/v1
+  api_key: ollama
+  model: llama3.2
+  timeout_seconds: 120
+  temperature: 0.2
+  max_tokens: 2048
+
+embeddings:
+  # auto: try the OpenAI-compatible /embeddings endpoint, fall back to hashing
+  backend: auto
+  model: nomic-embed-text
+  dimensions: 256
+
+runtime:
+  max_steps: 12
+  workspace: .
+  data_dir: data
+
+memory:
+  sqlite_path: data/memory.db
+  recall_limit: 6
+
+search:
+  searxng_url: http://127.0.0.1:8080
+  timeout_seconds: 15
+
+browser:
+  enabled: true
+  headless: true
+  timeout_ms: 15000
+
+safety:
+  # prompt | auto | deny | queue
+  approval_mode: prompt
+  risky_tools:
+    - shell
+    - file_delete
+    - send_message
+    - browser_click
+    - mcp_call
+  shell_timeout_seconds: 20
+  allow_private_network: false
+  max_fetch_bytes: 500000
+
+mcp_servers: []
+# Example:
+# mcp_servers:
+#   - name: echo
+#     command: python
+#     args: ["tests/fixtures/mcp_echo_server.py"]
+
+skills_dir: skills
+agents_dir: config/agents
+routines_path: config/routines.yaml
+
+primary_agent: coordinator

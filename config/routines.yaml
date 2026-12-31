@@ -1,0 +1,24 @@
+routines:
+  - id: morning-brief
+    enabled: true
+    cron: "0 8 * * *"
+    agent: coordinator
+    prompt: >
+      Review durable memory and draft a short morning brief: open tasks,
+      preferences that matter today, and one suggested next action.
+
+  - id: weekday-job-scan
+    enabled: false
+    cron: "0 9 * * 1-5"
+    agent: job-coordinator
+    prompt: >
+      Search for new listings that match stored job constraints and summarize
+      the top three. Do not apply or send messages.
+
+  - id: on-listing-saved
+    enabled: true
+    event: job.listing.saved
+    agent: resume
+    prompt: >
+      A listing was saved. Review fit against the local resume and memory.
+      Payload: {{payload}}
